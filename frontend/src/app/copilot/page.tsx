@@ -936,7 +936,7 @@ function CopilotPageContent() {
                 <div className="absolute w-24 h-px bg-cyan-500" />
                 <div className="absolute h-24 w-px bg-cyan-500" />
               </div>
-              <div className="absolute w-10 h-10 border-t border-l border-cyan-500/60 rounded-tl-full origin-bottom-right bottom-1/2 right-1/2 animate-spin duration-[4000ms] pointer-events-none" />
+              <div className="absolute w-10 h-10 border-t border-l border-cyan-500/60 rounded-tl-full origin-bottom-right bottom-1/2 right-1/2 animate-spin pointer-events-none" style={{ animationDuration: "4s" }} />
               <div className="relative text-center z-10 select-none">
                 <p className="text-[8.5px] uppercase tracking-widest text-cyan-400 font-bold font-sans animate-pulse">REGIONAL SCAN STATUS</p>
                 <p className="text-[7.5px] text-slate-500 font-mono mt-0.5">MONITORING CLIMATE GRIDS...</p>
