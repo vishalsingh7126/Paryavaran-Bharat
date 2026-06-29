@@ -1,0 +1,549 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 215 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 47% 11%;
+    --primary: 201 65% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 30% 95%;
+    --secondary-foreground: 215 47% 11%;
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 30% 95%;
+    --accent-foreground: 201 65% 50%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 201 65% 50%;
+    --radius: 20px;
+
+    /* Extra variables for layout elements */
+    --surface: 210 40% 96%;
+    --surface-elevated: 210 30% 92%;
+    --card-bg: 0 0% 100%;
+    --brand-titanium: 215 16% 35%;
+    --brand-highlight: 197 71% 40%;
+
+    /* ─── Inter Typography Scale ────────────────────────────────────── */
+    /* Hero Titles — Inter Bold 700 */
+    --font-hero-size: clamp(2.5rem, 6vw, 4.5rem);
+    --font-hero-weight: 700;
+    --font-hero-leading: 1.1;
+    --font-hero-tracking: -0.02em;
+
+    /* Page Titles — Inter Bold 700 */
+    --font-page-size: clamp(1.5rem, 3vw, 2rem);
+    --font-page-weight: 700;
+    --font-page-leading: 1.2;
+    --font-page-tracking: -0.015em;
+
+    /* Section Headings — Inter SemiBold 600 */
+    --font-section-size: 1rem;
+    --font-section-weight: 600;
+    --font-section-leading: 1.4;
+    --font-section-tracking: 0.01em;
+
+    /* Card Titles — Inter SemiBold 600 */
+    --font-card-size: 0.875rem;
+    --font-card-weight: 600;
+    --font-card-leading: 1.4;
+    --font-card-tracking: 0.005em;
+
+    /* Sidebar Nav — Inter Medium 500 */
+    --font-nav-size: 0.875rem;
+    --font-nav-weight: 500;
+    --font-nav-leading: 1.5;
+    --font-nav-tracking: 0em;
+
+    /* Buttons — Inter SemiBold 600 */
+    --font-button-weight: 600;
+    --font-button-tracking: 0.01em;
+
+    /* Body — Inter Regular 400 */
+    --font-body-size: 0.875rem;
+    --font-body-weight: 400;
+    --font-body-leading: 1.6;
+    --font-body-tracking: 0em;
+
+    /* KPI Numbers — Inter Bold 700 */
+    --font-kpi-weight: 700;
+    --font-kpi-tracking: -0.02em;
+
+    /* Labels — Inter Medium 500 */
+    --font-label-weight: 500;
+    --font-label-tracking: 0.005em;
+
+    /* Table Headers — Inter SemiBold 600 */
+    --font-table-header-weight: 600;
+
+    /* Chart Titles — Inter SemiBold 600 */
+    --font-chart-title-weight: 600;
+  }
+
+  .dark {
+    --background: 212 56% 4%;
+    --foreground: 210 40% 98%;
+    --card: 211 38% 17%;
+    --card-foreground: 210 40% 98%;
+    --primary: 201 65% 57%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 212 36% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 212 36% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 211 38% 17%;
+    --accent-foreground: 201 65% 57%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 211 38% 17%;
+    --input: 211 38% 17%;
+    --ring: 201 65% 57%;
+
+    --surface: 216 40% 10%;
+    --surface-elevated: 213 37% 15%;
+    --card-bg: 212 38% 18%;
+    --brand-titanium: 215 16% 77%;
+    --brand-highlight: 197 71% 69%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 400;
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-leading);
+    letter-spacing: var(--font-body-tracking);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  /* ─── Hero Titles ────────────────────────────────────────────────── */
+  .font-hero {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: var(--font-hero-size);
+    font-weight: var(--font-hero-weight);
+    line-height: var(--font-hero-leading);
+    letter-spacing: var(--font-hero-tracking);
+  }
+
+  /* ─── Page Titles ────────────────────────────────────────────────── */
+  .font-page-title {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: var(--font-page-size);
+    font-weight: var(--font-page-weight);
+    line-height: var(--font-page-leading);
+    letter-spacing: var(--font-page-tracking);
+  }
+
+  /* ─── Section Headings ───────────────────────────────────────────── */
+  .font-section {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: var(--font-section-size);
+    font-weight: var(--font-section-weight);
+    line-height: var(--font-section-leading);
+    letter-spacing: var(--font-section-tracking);
+  }
+
+  /* ─── Card Titles ────────────────────────────────────────────────── */
+  .font-card-title {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: var(--font-card-size);
+    font-weight: var(--font-card-weight);
+    line-height: var(--font-card-leading);
+    letter-spacing: var(--font-card-tracking);
+  }
+
+  /* ─── KPI Numbers ────────────────────────────────────────────────── */
+  .font-kpi {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-weight: var(--font-kpi-weight);
+    letter-spacing: var(--font-kpi-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ─── Sidebar Navigation ─────────────────────────────────────────── */
+  .font-nav {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: var(--font-nav-size);
+    font-weight: var(--font-nav-weight);
+    line-height: var(--font-nav-leading);
+    letter-spacing: var(--font-nav-tracking);
+  }
+}
+
+
+
+/* ─── Radar Grid Background ─────────────────────────────────────── */
+.bg-radar-grid {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+.dark .bg-radar-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* ─── Glass card / panel ─────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+.dark .glass-card {
+  background: #1B2B3D;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+.glass-card:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  transform: scale(1.01);
+}
+.dark .glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background: #1B2B3D;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Light Mode Theme Adapters ──────────────────────────────────── */
+html:not(.dark) .text-white:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+html:not(.dark) .text-slate-100:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+html:not(.dark) .text-slate-200:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+html:not(.dark) .text-emerald-100:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+html:not(.dark) .text-emerald-200:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+html:not(.dark) .text-emerald-300:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+html:not(.dark) .text-amber-100:not(button):not(a):not(.keep-white) {
+  color: hsl(var(--foreground)) !important;
+}
+
+html:not(.dark) .border-white\/\[0\.08\] {
+  border-color: hsl(var(--border)) !important;
+}
+html:not(.dark) .border-white\/10 {
+  border-color: hsl(var(--border)) !important;
+}
+html:not(.dark) .border-white\/5 {
+  border-color: hsl(var(--border)) !important;
+}
+
+html:not(.dark) .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+html:not(.dark) .bg-white\/\[0\.02\] {
+  background-color: rgba(0, 0, 0, 0.01) !important;
+}
+html:not(.dark) .bg-white\/\[0\.03\] {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+}
+html:not(.dark) .bg-background\/75 {
+  background-color: rgba(255, 255, 255, 0.75) !important;
+}
+html:not(.dark) .bg-background\/85 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+html:not(.dark) .bg-background\/90 {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+}
+html:not(.dark) .bg-background\/95 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ─── Glow text effects ──────────────────────────────────────────── */
+.glow-blue { text-shadow: 0 1px 3px rgba(77, 168, 218, 0.3); }
+.glow-titanium { text-shadow: 0 1px 3px rgba(192, 200, 212, 0.3); }
+.glow-rose { text-shadow: 0 1px 3px rgba(251, 113, 133, 0.3); }
+
+/* ─── Shadow glow ────────────────────────────────────────────────── */
+.shadow-glow {
+  box-shadow: 0 4px 20px rgba(77, 168, 218, 0.06);
+}
+
+/* ─── Map pulse animation ────────────────────────────────────────── */
+@keyframes map-pulse {
+  0% { transform: scale(0.9); opacity: 0.4; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(0.9); opacity: 0.4; }
+}
+.map-pulse {
+  animation: map-pulse 4s infinite ease-in-out;
+}
+
+/* ─── Scanline overlay ───────────────────────────────────────────── */
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(52, 211, 153, 0.02) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* ─── Scanning beam animation ────────────────────────────────────── */
+@keyframes scan-beam {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(500%); }
+}
+.scan-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(52, 211, 153, 0.08), transparent);
+  height: 40%;
+  animation: scan-beam 8s linear infinite;
+  pointer-events: none;
+}
+
+/* ─── Fade in up animation ───────────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* ─── Staggered entrance ─────────────────────────────────────────── */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* ─── Custom range slider styling ────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  background: rgba(52, 211, 153, 0.1);
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #4DA8DA;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(34, 197, 94, 0.25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #4DA8DA;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(34, 197, 94, 0.25);
+}
+
+/* ─── Hero gradient overlays ─────────────────────────────────────── */
+.hero-gradient-overlay {
+  background: linear-gradient(to right, #020617 0%, rgba(2, 6, 23, 0.8) 40%, rgba(2, 6, 23, 0.2) 100%);
+}
+.hero-bottom-gradient {
+  background: linear-gradient(to top, #020617 0%, transparent 100%);
+}
+
+/* ─── Flow line animation (Architecture page) ────────────────────── */
+@keyframes pulse-line {
+  0% { stroke-dashoffset: 100; opacity: 0.3; }
+  50% { opacity: 0.8; }
+  100% { stroke-dashoffset: 0; opacity: 0.3; }
+}
+.flow-line {
+  stroke-dasharray: 10, 5;
+  animation: pulse-line 4s linear infinite;
+}
+
+/* ─── Step node hover (Architecture page) ────────────────────────── */
+.step-node {
+  transition: all 0.3s ease;
+}
+.step-node:hover {
+  border-color: #4DA8DA;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.12);
+}
+
+/* ─── Custom scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.4); }
+
+/* ─── 3D / Realistic Landing Page Animations ─────────────────────── */
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-radar-spin {
+  animation: radar-spin 10s linear infinite;
+}
+
+@keyframes observation-ping {
+  0% { transform: scale(0.6); opacity: 0.3; }
+  50% { opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.observation-ping {
+  animation: observation-ping 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 15px rgba(52, 211, 153, 0.4);
+}
+.neon-glow-rose {
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
+}
+.neon-glow-blue {
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* ─── Cinematic Landing Page Scan Animations ──────────────────── */
+@keyframes scanLineV {
+  0% { top: -2px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes radarPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ─── Space Mission HUD Cinematic Animations ────────────────── */
+@keyframes fadeInLogo {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInTitle {
+  0% { opacity: 0; filter: blur(12px); transform: scale(0.96); }
+  100% { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+@keyframes fadeInSubtitle {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInCTA {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slowOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; box-shadow: 0 0 15px rgba(77, 168, 218, 0.15); }
+  50% { opacity: 0.95; box-shadow: 0 0 25px rgba(77, 168, 218, 0.35); }
+}
+
+.animate-fade-in-logo {
+  animation: fadeInLogo 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-title {
+  opacity: 0;
+  animation: fadeInTitle 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.animate-fade-in-subtitle {
+  opacity: 0;
+  animation: fadeInSubtitle 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.6s forwards;
+}
+
+.animate-fade-in-cta {
+  opacity: 0;
+  animation: fadeInCTA 1s cubic-bezier(0.16, 1, 0.3, 1) 2.4s forwards;
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 12s linear infinite;
+}
+
+.glow-space-blue {
+  text-shadow: 0 0 20px rgba(77, 168, 218, 0.4), 0 0 40px rgba(77, 168, 218, 0.2);
+}
+
+.glow-titanium-blue {
+  text-shadow: 0 0 15px rgba(192, 200, 212, 0.35);
+}
+
+.hud-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
