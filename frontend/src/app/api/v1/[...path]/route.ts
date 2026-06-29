@@ -32,13 +32,27 @@ async function handleProxy(request: NextRequest) {
   const backendUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
   const { pathname, search } = request.nextUrl;
 
-  const targetUrl = `${backendUrl.replace(/\/$/, "")}${pathname}${search}`;
+  const cleanBackendUrl = backendUrl.replace(/\/$/, "");
+  let cleanPath = pathname;
+
+  // Handle double-baked /api/v1 prefix gracefully if backendUrl already contains it
+  if (cleanBackendUrl.endsWith("/api/v1") && pathname.startsWith("/api/v1")) {
+    cleanPath = pathname.substring(7); // Removes '/api/v1'
+  }
+
+  const targetUrl = `${cleanBackendUrl}${cleanPath}${search}`;
   console.log(`[API Proxy] Forwarding ${request.method} ${pathname}${search} -> ${targetUrl}`);
 
   const headers = new Headers(request.headers);
   // Remove host and connection headers to avoid issues with target server
   headers.delete("host");
   headers.delete("connection");
+
+  // Remove content headers for GET/HEAD/OPTIONS requests to prevent Node.js fetch hangs
+  if (["GET", "HEAD", "OPTIONS"].includes(request.method)) {
+    headers.delete("content-length");
+    headers.delete("content-type");
+  }
 
   try {
     let body: any = undefined;
@@ -57,11 +71,31 @@ async function handleProxy(request: NextRequest) {
     // Remove content-encoding to avoid issues if Vercel re-compresses response
     resHeaders.delete("content-encoding");
 
-    return new NextResponse(res.body, {
-      status: res.status,
-      statusText: res.statusText,
-      headers: resHeaders,
-    });
+    // Handle empty body responses (e.g., 204 No Content)
+    if (res.status === 204 || !res.body) {
+      return new NextResponse(null, {
+        status: res.status,
+        statusText: res.statusText,
+        headers: resHeaders,
+      });
+    }
+
+    const contentType = resHeaders.get("content-type") || "";
+    // Robust parsing: use json for application/json, stream arrayBuffer for binary/other files (like report PDFs)
+    if (contentType.includes("application/json")) {
+      const bodyData = await res.json();
+      return NextResponse.json(bodyData, {
+        status: res.status,
+        headers: resHeaders,
+      });
+    } else {
+      const arrayBuffer = await res.arrayBuffer();
+      return new NextResponse(arrayBuffer, {
+        status: res.status,
+        statusText: res.statusText,
+        headers: resHeaders,
+      });
+    }
   } catch (error: any) {
     console.error(`[API Proxy Error] ${request.method} ${pathname}:`, error);
     return NextResponse.json(
