@@ -68,8 +68,10 @@ async function handleProxy(request: NextRequest) {
     });
 
     const resHeaders = new Headers(res.headers);
-    // Remove content-encoding to avoid issues if Vercel re-compresses response
+    // Remove headers that can cause mismatch when Next.js re-packages the response
     resHeaders.delete("content-encoding");
+    resHeaders.delete("content-length");
+    resHeaders.delete("transfer-encoding");
 
     // Handle empty body responses (e.g., 204 No Content)
     if (res.status === 204 || !res.body) {

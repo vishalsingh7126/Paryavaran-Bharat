@@ -101,9 +101,30 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+# Parse allowed origins from settings and sanitize trailing slashes
+origins = [str(origin).rstrip("/") for origin in settings.backend_cors_origins]
+
+# Dynamically parse extra origins from BACKEND_CORS_ORIGINS environment variable
+env_origins = os.environ.get("BACKEND_CORS_ORIGINS")
+if env_origins:
+    try:
+        import json
+        parsed = json.loads(env_origins)
+        if isinstance(parsed, list):
+            origins.extend([str(o).rstrip("/") for o in parsed])
+        else:
+            origins.append(str(parsed).rstrip("/"))
+    except Exception:
+        # Fallback to comma-separated list
+        origins.extend([o.strip().rstrip("/") for o in env_origins.split(",") if o.strip()])
+
+# Deduplicate origins list
+origins = list(dict.fromkeys(origins))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[str(origin) for origin in settings.backend_cors_origins],
+    allow_origins=origins,
+    allow_origin_regex=r"https://(paryav[a]?ranbharat|bharat-climate-twin)-.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
